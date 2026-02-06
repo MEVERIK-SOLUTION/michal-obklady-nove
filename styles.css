@@ -1,0 +1,131 @@
+/*
+  Základní stylopis pro kalkulačku spotřeby dlažby.
+  Design je minimalistický, s jednoduchými barvami a přehlednou typografií.
+  Responzivní pravidla zajišťují, že formulář zůstane dobře použitelný i
+  na menších obrazovkách. Všechny texty jsou v češtině, aby vyhovovaly
+  cílové skupině.
+*/
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #f5f5fa;
+  color: #333;
+  line-height: 1.4;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 1.8rem;
+  color: #4a4a75;
+}
+
+.step {
+  background: #fff;
+  padding: 1.5rem;
+  margin-bottom: 1.2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.hidden {
+  display: none;
+}
+
+label {
+  display: block;
+  margin-top: 0.8rem;
+  font-weight: 600;
+}
+
+input[type='number'],
+select {
+  width: 100%;
+  padding: 0.6rem 0.8rem;
+  margin-top: 0.3rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.info {
+  margin-top: 0.6rem;
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.checkbox input {
+  margin-right: 0.5rem;
+}
+
+.actions {
+  margin-top: 1.2rem;
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+button {
+  padding: 0.6rem 1.2rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 4px;
+  background: #6930c3;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+button:hover {
+  background: #542b91;
+}
+
+#tile-details {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  background: #f9f9fe;
+  border: 1px solid #eee;
+  border-radius: 4px;
+  font-size: 0.9rem;
+}
+
+#summary {
+  margin-top: 1rem;
+  background: #f9f9fe;
+  padding: 1rem;
+  border-radius: 4px;
+  border: 1px solid #eee;
+}
+
+#summary p {
+  margin: 0.4rem 0;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+  button {
+    width: 100%;
+  }
+  .actions {
+    flex-direction: column;
+  }
+}

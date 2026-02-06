@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kalkulačka spotřeby dlažby</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Kalkulačka spotřeby dlažby</h1>
+    <!--
+      Kalkulačka je rozdělena do několika kroků, aby se snížila kognitivní
+      zátěž uživatele. Uživatel postupně zadá rozměry místnosti, zvolí
+      konkrétní obklad, případně doplňkové služby, a nakonec zobrazí
+      přehlednou rekapitulaci. 
+    -->
+    <form id="calc-form">
+      <!-- Krok 1: rozměry místnosti -->
+      <section class="step" id="step1">
+        <h2>Krok 1: Rozměry místnosti</h2>
+        <label for="length">Délka (m)</label>
+        <input
+          type="number"
+          id="length"
+          min="0.1"
+          step="0.01"
+          placeholder="Např. 4.5"
+          required
+        />
+
+        <label for="width">Šířka (m)</label>
+        <input
+          type="number"
+          id="width"
+          min="0.1"
+          step="0.01"
+          placeholder="Např. 3.2"
+          required
+        />
+
+        <p class="info">Celková plocha: <span id="area">0</span> m²</p>
+        <div class="actions">
+          <button type="button" id="to-step2">Pokračovat</button>
+        </div>
+      </section>
+
+      <!-- Krok 2: výběr obkladu -->
+      <section class="step hidden" id="step2">
+        <h2>Krok 2: Výběr obkladu</h2>
+        <label for="tile">Obklad</label>
+        <select id="tile" required>
+          <option value="">Vyberte obklad...</option>
+        </select>
+        <div id="tile-details"></div>
+        <div class="actions">
+          <button type="button" id="back-step1">Zpět</button>
+          <button type="button" id="to-step3">Pokračovat</button>
+        </div>
+      </section>
+
+      <!-- Krok 3: doplňkové služby -->
+      <section class="step hidden" id="step3">
+        <h2>Krok 3: Doplňkové služby</h2>
+        <label class="checkbox">
+          <input type="checkbox" id="installation" />
+          Zahrnout cenu montáže (700&nbsp;Kč/m²)
+        </label>
+        <div class="actions">
+          <button type="button" id="back-step2">Zpět</button>
+          <button type="button" id="to-step4">Zobrazit&nbsp;výsledek</button>
+        </div>
+      </section>
+
+      <!-- Krok 4: výsledek -->
+      <section class="step hidden" id="step4">
+        <h2>Výsledek kalkulace</h2>
+        <div id="summary"></div>
+        <div class="actions">
+          <button type="button" id="back-step3">Zpět</button>
+        </div>
+      </section>
+    </form>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
